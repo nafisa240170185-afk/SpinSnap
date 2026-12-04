@@ -1,0 +1,21 @@
+# Gradle dan hasil build
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+
+# Pengaturan lokal (berisi lokasi SDK di laptopmu)
+local.properties
+
+# Kunci tanda tangan (JANGAN PERNAH DIUNGGAH)
+*.jks
+*.keystore
+keystore.properties
+
+# Editor dan sistem operasi
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
