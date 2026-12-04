@@ -19,3 +19,4 @@ keystore.properties
 .vscode/
 .DS_Store
 Thumbs.db
+app/google-services.json
