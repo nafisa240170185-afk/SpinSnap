@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Umum (dipakai ulang di bagian lain) -->
+    <string name="action_delete">Hapus</string>
+    <string name="toast_save_failed">Gagal menyimpan. Coba lagi ya.</string>
+
+    <!-- Roda -->
+    <string name="wheel_empty">Tambah pilihan dulu ya</string>
+
+    <!-- Halaman Spin -->
+    <string name="spin_title">Let\'s Spin! ✨</string>
+    <string name="spin_edit_options">Edit Pilihan</string>
+    <string name="spin_add">Tambah</string>
+    <string name="spin_button">Spin Now!</string>
+    <string name="spin_count_min">Tambahkan minimal %1$d pilihan agar roda bisa diputar</string>
+    <string name="spin_count_info">%1$d pilihan (maksimal %2$d)</string>
+    <string name="spin_toast_wait">Tunggu roda berhenti dulu ya</string>
+    <string name="spin_toast_min">Minimal %1$d pilihan untuk memutar roda</string>
+    <string name="spin_toast_max">Maksimal %1$d pilihan</string>
+
+    <!-- Dialog tambah dan edit pilihan -->
+    <string name="spin_dialog_add_title">Tambah pilihan</string>
+    <string name="spin_dialog_edit_title">Edit pilihan</string>
+    <string name="spin_hint_option">Nama pilihan</string>
+    <string name="spin_error_empty">Pilihan tidak boleh kosong</string>
+    <string name="spin_error_duplicate">Pilihan ini sudah ada</string>
+    <string name="spin_delete_title">Hapus pilihan</string>
+    <string name="spin_delete_message">Hapus \"%1$s\" dari roda?</string>
+
+    <!-- Daftar pilihan (bottom sheet) -->
+    <string name="spin_sheet_title">Edit Pilihan ✏️</string>
+    <string name="spin_sheet_subtitle">Ubah atau hapus pilihan di roda kamu</string>
+    <string name="spin_sheet_empty">Belum ada pilihan. Yuk tambah dulu!</string>
+    <string name="spin_sheet_add">Tambah Pilihan</string>
+    <string name="spin_cd_edit">Edit pilihan</string>
+    <string name="spin_cd_delete">Hapus pilihan</string>
+
+    <!-- Halaman hasil spin -->
+    <string name="result_title">Your Result! ✨</string>
+    <string name="result_emoji">🎉</string>
+    <string name="result_value">%1$s!</string>
+    <string name="result_hint">Time to capture the moment ✨</string>
+    <string name="result_capture">Capture Moment</string>
+    <string name="result_save_only">Simpan saja (tanpa foto)</string>
+    <string name="result_back">Back</string>
+    <string name="result_saved">Momen tersimpan di Gallery 💜</string>
+
+</resources>
