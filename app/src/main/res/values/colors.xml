@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Soft Purple -->
+    <color name="purple_primary">#9B7FD4</color>
+    <color name="purple_dark">#7A5FB8</color>
+    <color name="purple_light">#E4DAF7</color>
+    <color name="purple_bg">#F5F0FC</color>
+    <color name="purple_outline">#CBBDEA</color>
+
+    <!-- Soft Green -->
+    <color name="green_primary">#9ED6AE</color>
+    <color name="green_dark">#6DB885</color>
+    <color name="green_light">#DDF1E3</color>
+    <color name="green_text">#2F6B45</color>
+
+    <!-- Aksen -->
+    <color name="peach_light">#FBE3DA</color>
+
+    <!-- Netral -->
+    <color name="text_primary">#3B2F55</color>
+    <color name="text_secondary">#7C7391</color>
+    <color name="white">#FFFFFF</color>
+    <color name="error_red">#E57373</color>
+</resources>
