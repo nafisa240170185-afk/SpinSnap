@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Gallery -->
+    <string name="gallery_title">My Moments 💜</string>
+    <string name="gallery_search_hint">Cari judul, caption, atau hasil spin</string>
+    <string name="gallery_no_result">Tidak ada momen yang cocok 🔍</string>
+    <string name="gallery_empty_title">Belum ada momen</string>
+    <string name="gallery_empty_message">Putar roda dan abadikan momen pertamamu!</string>
+    <string name="gallery_start_spin">Mulai Spin</string>
+    <string name="gallery_load_failed">Gagal memuat momen</string>
+
+    <!-- Kartu momen (Gallery dan Home) -->
+    <string name="moment_cd_photo">Foto momen</string>
+    <string name="moment_cd_music">Punya musik</string>
+    <string name="moment_chip_spin">🎯 %1$s</string>
+
+    <!-- Detail momen -->
+    <string name="detail_date">📅 %1$s</string>
+    <string name="detail_weather_label">Cuaca</string>
+    <string name="detail_weather_none">Belum ada info cuaca</string>
+    <string name="detail_temp">%1$d°C</string>
+    <string name="detail_temp_unknown">—</string>
+    <string name="detail_spin_label">Hasil Spin</string>
+    <string name="detail_spin_emoji">🎯</string>
+    <string name="detail_spin_none">Tidak ada</string>
+    <string name="detail_music_label">Musik</string>
+    <string name="detail_music_none">Belum ada musik</string>
+    <string name="detail_music_cd">Putar atau hentikan musik</string>
+    <string name="detail_caption_label">💬 Caption</string>
+    <string name="detail_caption_none">Belum ada caption</string>
+    <string name="detail_caption_quoted">“%1$s”</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_delete">Delete</string>
+    <string name="detail_delete_title">Hapus momen</string>
+    <string name="detail_delete_message">Momen ini akan dihapus permanen. Lanjutkan?</string>
+    <string name="detail_deleted">Momen dihapus</string>
+    <string name="detail_music_not_found">Cuplikan musik tidak ditemukan</string>
+    <string name="detail_music_error_play">Gagal memutar musik. Periksa koneksi internetmu.</string>
+    <string name="detail_music_error">Gagal memutar musik</string>
+
+</resources>
