@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Umum: Login dan Register -->
+    <string name="action_login">Login</string>
+    <string name="action_register">Register</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_password_min">Password (minimal 6 karakter)</string>
+    <string name="hint_confirm_password">Ulangi password</string>
+    <string name="hint_name">Nama</string>
+
+    <!-- Halaman Login -->
+    <string name="login_no_account">"Belum punya akun? "</string>
+
+    <!-- Halaman Register -->
+    <string name="register_title">Buat Akun</string>
+    <string name="register_subtitle">Yuk mulai kumpulkan momen serumu!</string>
+    <string name="register_has_account">"Sudah punya akun? "</string>
+    <string name="register_success">Akun berhasil dibuat. Selamat datang! 💜</string>
+
+    <!-- Pesan validasi form -->
+    <string name="error_name_empty">Nama tidak boleh kosong</string>
+    <string name="error_email_empty">Email tidak boleh kosong</string>
+    <string name="error_email_invalid">Format email tidak valid</string>
+    <string name="error_password_empty">Password tidak boleh kosong</string>
+    <string name="error_password_short">Password minimal 6 karakter</string>
+    <string name="error_confirm_empty">Ulangi password kamu</string>
+    <string name="error_confirm_mismatch">Password tidak sama</string>
+
+    <!-- Pesan error Firebase Authentication -->
+    <string name="auth_error_network">Tidak ada koneksi internet. Periksa jaringanmu lalu coba lagi.</string>
+    <string name="auth_error_email_taken">Email ini sudah terdaftar. Silakan login.</string>
+    <string name="auth_error_weak_password">Password terlalu lemah. Gunakan minimal 6 karakter.</string>
+    <string name="auth_error_wrong_credentials">Email atau password salah.</string>
+    <string name="auth_error_invalid_email">Format email tidak valid.</string>
+    <string name="auth_error_too_many">Terlalu banyak percobaan. Coba lagi beberapa saat.</string>
+    <string name="auth_error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+
+</resources>
