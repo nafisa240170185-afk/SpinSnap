@@ -63,6 +63,18 @@ class MomentDetailActivity : AppCompatActivity() {
 
         binding.btnDelete.setOnClickListener { confirmDelete() }
 
+        
+        // Ketuk foto: buka layar penuh (zoom dan simpan ke galeri)
+        binding.ivPhoto.setOnClickListener {
+            val photo = moment?.photoPath
+            if (PhotoHelper.exists(photo)) {
+                startActivity(
+                    Intent(this, PhotoViewerActivity::class.java)
+                        .putExtra(PhotoViewerActivity.EXTRA_PATH, photo)
+                )
+            }
+        }
+
         binding.btnMusicPlay.setOnClickListener {
             if (player != null || musicLoading) {
                 userPaused = true

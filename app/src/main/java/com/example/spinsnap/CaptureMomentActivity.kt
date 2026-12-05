@@ -139,7 +139,20 @@ class CaptureMomentActivity : AppCompatActivity() {
             updateMusicUi()
         }
 
-        binding.btnSave.setOnClickListener { save() }
+                binding.btnSave.setOnClickListener { save() }
+
+        // Saat kolom judul atau caption difokuskan, gulirkan supaya tidak tertutup keyboard
+        val scrollIntoView = View.OnFocusChangeListener { v, hasFocus ->
+            if (hasFocus) {
+                v.postDelayed({
+                    v.requestRectangleOnScreen(
+                        android.graphics.Rect(0, 0, v.width, v.height), false
+                    )
+                }, 300)
+            }
+        }
+        binding.etTitle.onFocusChangeListener = scrollIntoView
+        binding.etCaption.onFocusChangeListener = scrollIntoView
 
         val momentId = intent.getLongExtra(EXTRA_MOMENT_ID, -1L)
 

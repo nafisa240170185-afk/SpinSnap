@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="viewer_cd_photo">Foto layar penuh</string>
+    <string name="viewer_cd_close">Tutup</string>
+    <string name="viewer_cd_save">Simpan foto ke galeri</string>
+    <string name="viewer_hint">Cubit untuk memperbesar · ketuk dua kali untuk zoom</string>
+    <string name="viewer_saved">Foto tersimpan di galeri (Pictures/SpinSnap) 📷</string>
+    <string name="viewer_save_failed">Gagal menyimpan foto. Coba lagi ya.</string>
+    <string name="viewer_permission_denied">Izin penyimpanan ditolak. Foto tidak bisa disimpan ke galeri.</string>
+    <string name="viewer_not_found">Foto tidak ditemukan</string>
+
+</resources>
