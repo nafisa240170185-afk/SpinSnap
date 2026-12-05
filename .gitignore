@@ -20,3 +20,7 @@ keystore.properties
 .DS_Store
 Thumbs.db
 app/google-services.json
+
+keystore.properties
+*.jks
+*.keystore
