@@ -94,12 +94,12 @@ class CameraActivity : AppCompatActivity() {
         binding.btnFlip.isEnabled = !show
         if (show) {
             val canAskAgain = shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
-            binding.btnGrant.text = if (canAskAgain) "Beri izin" else "Buka pengaturan"
-            binding.tvPermissionMessage.text = if (canAskAgain) {
-                "SpinSnap butuh izin kamera untuk mengambil foto langsung di dalam aplikasi."
-            } else {
-                "Izin kamera ditolak. Aktifkan lewat pengaturan, atau kembali dan pilih foto dari Galeri."
-            }
+            binding.btnGrant.text = getString(
+                if (canAskAgain) R.string.camera_grant else R.string.camera_open_settings
+            )
+            binding.tvPermissionMessage.text = getString(
+                if (canAskAgain) R.string.camera_permission_message else R.string.camera_permission_denied
+            )
         }
     }
 
@@ -112,7 +112,7 @@ class CameraActivity : AppCompatActivity() {
                 cameraProvider = future.get()
                 bindCamera()
             } catch (e: Exception) {
-                toast("Kamera tidak bisa dibuka. Coba lagi ya.")
+                toast(getString(R.string.camera_error_open))
                 finish()
             }
         }, ContextCompat.getMainExecutor(this))
@@ -131,7 +131,7 @@ class CameraActivity : AppCompatActivity() {
             if (provider.hasCamera(selector(other))) {
                 lensFacing = other
             } else {
-                toast("Perangkat ini tidak punya kamera")
+                toast(getString(R.string.camera_error_none))
                 finish()
                 return
             }
@@ -154,7 +154,7 @@ class CameraActivity : AppCompatActivity() {
             provider.unbindAll()
             provider.bindToLifecycle(this, selector(lensFacing), preview, capture)
         } catch (e: Exception) {
-            toast("Kamera tidak bisa dibuka. Coba lagi ya.")
+            toast(getString(R.string.camera_error_open))
             finish()
         }
     }
@@ -196,7 +196,7 @@ class CameraActivity : AppCompatActivity() {
                 override fun onError(exception: ImageCaptureException) {
                     capturing = false
                     binding.btnShutter.isEnabled = true
-                    toast("Gagal mengambil foto. Coba lagi ya.")
+                    toast(getString(R.string.camera_error_capture))
                 }
             }
         )

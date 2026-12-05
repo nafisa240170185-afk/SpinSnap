@@ -1,5 +1,6 @@
 package com.example.spinsnap
 
+import android.content.Context
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -18,21 +19,22 @@ object Formatters {
         return m.spinResult?.takeIf { it.isNotBlank() } ?: m.title
     }
 
-    fun weatherText(weather: String?, temperature: Double?): String {
+    fun weatherText(context: Context, weather: String?, temperature: Double?): String {
         val parts = listOfNotNull(
             weather?.takeIf { it.isNotBlank() },
-            temperature?.let { "${it.roundToInt()}°C" }
+            temperature?.let { context.getString(R.string.detail_temp, it.roundToInt()) }
         )
-        return if (parts.isEmpty()) "Belum ada info cuaca" else parts.joinToString(" · ")
+        return if (parts.isEmpty()) {
+            context.getString(R.string.detail_weather_none)
+        } else {
+            parts.joinToString(" · ")
+        }
     }
 
-    fun weatherText(m: Moment): String = weatherText(m.weather, m.temperature)
-
-    fun musicText(title: String?, artist: String?): String {
-        val t = title?.takeIf { it.isNotBlank() } ?: return "Belum ada musik"
+    fun musicText(context: Context, title: String?, artist: String?): String {
+        val t = title?.takeIf { it.isNotBlank() }
+            ?: return context.getString(R.string.detail_music_none)
         val a = artist?.takeIf { it.isNotBlank() }
-        return if (a != null) "$t — $a" else t
+        return if (a != null) context.getString(R.string.music_format, t, a) else t
     }
-
-    fun musicText(m: Moment): String = musicText(m.music, m.artist)
 }

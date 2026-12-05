@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Form Capture / Edit momen -->
+    <string name="capture_title_create">Create Your Moment 💜</string>
+    <string name="capture_title_edit">Edit Moment ✏️</string>
+    <string name="capture_save">Save Moment 💜</string>
+    <string name="capture_update">Update Moment</string>
+    <string name="capture_cd_preview">Preview foto</string>
+    <string name="capture_no_photo">Belum ada foto</string>
+    <string name="capture_spin_label">Result Spin (opsional)</string>
+    <string name="capture_spin_none">Belum ada hasil spin</string>
+    <string name="capture_pick_spin">Pilih dari roda</string>
+    <string name="capture_pick_spin_title">Pilih dari roda</string>
+    <string name="capture_weather_label">Cuaca (opsional)</string>
+    <string name="capture_weather_my_location">Lokasiku</string>
+    <string name="capture_weather_city">Cari kota</string>
+    <string name="capture_weather_clear">Hapus cuaca</string>
+    <string name="capture_music_label">Musik (opsional)</string>
+    <string name="capture_music_pick">Pilih musik</string>
+    <string name="capture_hint_title">Judul (opsional)</string>
+    <string name="capture_hint_caption">Caption (opsional)</string>
+    <string name="capture_error_need_spin_or_photo">Pilih hasil spin atau tambahkan foto dulu ya.</string>
+    <string name="capture_saved">Momen tersimpan 💜</string>
+    <string name="capture_not_found">Momen tidak ditemukan</string>
+    <string name="capture_default_title">Momen tanpa judul</string>
+    <string name="capture_wheel_empty">Roda masih kosong. Tambah pilihan dulu di tab Spin.</string>
+
+    <!-- Cuaca di form -->
+    <string name="capture_weather_ok">Cuaca di %1$s berhasil diambil ☀️</string>
+    <string name="capture_weather_place_default">lokasimu</string>
+    <string name="capture_permission_denied">Izin lokasi ditolak. Masukkan nama kota secara manual.</string>
+    <string name="capture_location_not_found">Lokasi tidak ditemukan. Aktifkan GPS atau cari kota manual.</string>
+    <string name="capture_city_dialog_title">Cari cuaca berdasarkan kota</string>
+    <string name="capture_city_search">Cari</string>
+    <string name="capture_hint_city">Nama kota (contoh: Banda Aceh)</string>
+    <string name="capture_city_min">Ketik minimal 3 huruf</string>
+    <string name="capture_city_not_found">Kota \"%1$s\" tidak ditemukan. Coba ejaan lain.</string>
+
+    <!-- Musik di form -->
+    <string name="music_format">%1$s — %2$s</string>
+
+    <!-- Kamera -->
+    <string name="camera_title">Say cheese! 📸</string>
+    <string name="camera_cd_close">Tutup kamera</string>
+    <string name="camera_cd_shutter">Ambil foto</string>
+    <string name="camera_cd_flip">Balik kamera</string>
+    <string name="camera_permission_message">SpinSnap butuh izin kamera untuk mengambil foto langsung di dalam aplikasi.</string>
+    <string name="camera_permission_denied">Izin kamera ditolak. Aktifkan lewat pengaturan, atau kembali dan pilih foto dari Galeri.</string>
+    <string name="camera_grant">Beri izin</string>
+    <string name="camera_open_settings">Buka pengaturan</string>
+    <string name="camera_error_open">Kamera tidak bisa dibuka. Coba lagi ya.</string>
+    <string name="camera_error_none">Perangkat ini tidak punya kamera</string>
+    <string name="camera_error_capture">Gagal mengambil foto. Coba lagi ya.</string>
+
+    <!-- Pencarian musik -->
+    <string name="music_title">Choose Your Music 🎵</string>
+    <string name="music_search_hint">Cari judul lagu atau penyanyi</string>
+    <string name="music_search_button">Cari</string>
+    <string name="music_retry">Coba lagi</string>
+    <string name="music_credit">Data musik dari iTunes Search API. Hanya cuplikan 30 detik, lagu tidak diunduh.</string>
+    <string name="music_error_min">Ketik minimal 2 huruf</string>
+    <string name="music_initial">Ketik judul lagu atau nama penyanyi, lalu tekan Cari 🎵</string>
+    <string name="music_not_found">Lagu tidak ditemukan 🔍\nCoba kata kunci lain.</string>
+    <string name="music_preview_unavailable">Cuplikan tidak tersedia untuk lagu ini</string>
+    <string name="music_play_error">Gagal memutar cuplikan. Periksa koneksi internetmu.</string>
+    <string name="music_play_failed">Gagal memutar cuplikan</string>
+    <string name="music_cd_play">Putar cuplikan</string>
+    <string name="music_cd_stop">Hentikan cuplikan</string>
+
+    <!-- Pesan error jaringan -->
+    <string name="net_error_io">Tidak ada koneksi internet. Periksa jaringanmu lalu coba lagi.</string>
+    <string name="net_error_rate">Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="net_error_server">Server sedang bermasalah (kode %1$d). Coba lagi nanti.</string>
+    <string name="net_error_weather">Data cuaca belum tersedia untuk lokasi ini.</string>
+    <string name="net_error_generic">Terjadi kesalahan. Coba lagi ya.</string>
+
+</resources>

@@ -16,7 +16,7 @@
             android:id="@+id/tvHeader"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Create Your Moment 💜"
+            android:text="@string/capture_title_create"
             android:textColor="@color/purple_dark"
             android:textSize="26sp"
             android:textStyle="bold" />
@@ -50,7 +50,7 @@
                             android:id="@+id/ivPreview"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Preview foto"
+                            android:contentDescription="@string/capture_cd_preview"
                             android:scaleType="centerCrop"
                             android:visibility="gone" />
 
@@ -73,7 +73,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:gravity="center"
-                                android:text="Belum ada foto"
+                                android:text="@string/capture_no_photo"
                                 android:textColor="@color/purple_dark"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -101,7 +101,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:text="Kamera"
+                        android:text="@string/label_camera"
                         app:icon="@drawable/ic_camera" />
 
                     <Button
@@ -111,7 +111,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:text="Galeri"
+                        android:text="@string/label_gallery"
                         app:icon="@drawable/ic_gallery" />
                 </LinearLayout>
 
@@ -120,7 +120,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hapus foto"
+                    android:text="@string/option_remove_photo"
                     android:textAllCaps="false"
                     android:textColor="@color/error_red"
                     android:visibility="gone" />
@@ -143,7 +143,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Result Spin (opsional)"
+                    android:text="@string/capture_spin_label"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
@@ -169,7 +169,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:text="Pilih dari roda" />
+                        android:text="@string/capture_pick_spin" />
 
                     <Button
                         android:id="@+id/btnClearSpin"
@@ -178,7 +178,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:text="Hapus" />
+                        android:text="@string/action_delete" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -199,7 +199,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Cuaca (opsional)"
+                    android:text="@string/capture_weather_label"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
@@ -240,7 +240,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:text="Lokasiku"
+                        android:text="@string/capture_weather_my_location"
                         app:icon="@drawable/ic_location" />
 
                     <Button
@@ -250,7 +250,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:text="Cari kota"
+                        android:text="@string/capture_weather_city"
                         app:icon="@drawable/ic_search" />
                 </LinearLayout>
 
@@ -259,7 +259,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hapus cuaca"
+                    android:text="@string/capture_weather_clear"
                     android:textAllCaps="false"
                     android:textColor="@color/error_red"
                     android:visibility="gone" />
@@ -282,7 +282,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Musik (opsional)"
+                    android:text="@string/capture_music_label"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
@@ -308,7 +308,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:text="Pilih musik"
+                        android:text="@string/capture_music_pick"
                         app:icon="@drawable/ic_music" />
 
                     <Button
@@ -318,7 +318,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:text="Hapus" />
+                        android:text="@string/action_delete" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -337,7 +337,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:hint="Judul (opsional)"
+            android:hint="@string/capture_hint_title"
             app:counterEnabled="true"
             app:counterMaxLength="40">
 
@@ -356,7 +356,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Caption (opsional)"
+            android:hint="@string/capture_hint_caption"
             app:counterEnabled="true"
             app:counterMaxLength="200">
 
@@ -375,7 +375,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Pilih hasil spin atau tambahkan foto dulu ya."
+            android:text="@string/capture_error_need_spin_or_photo"
             android:textColor="@color/error_red"
             android:visibility="gone" />
 
@@ -385,7 +385,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Save Moment 💜" />
+            android:text="@string/capture_save" />
 
         <Button
             android:id="@+id/btnBack"
@@ -393,7 +393,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Batal" />
+            android:text="@string/action_cancel" />
 
     </LinearLayout>
 </ScrollView>

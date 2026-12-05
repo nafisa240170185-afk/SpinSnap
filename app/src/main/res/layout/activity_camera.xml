@@ -13,7 +13,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Tutup kamera"
+        android:contentDescription="@string/camera_cd_close"
         android:src="@drawable/ic_close"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -23,7 +23,7 @@
         android:id="@+id/tvCameraTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Say cheese! 📸"
+        android:text="@string/camera_title"
         android:textColor="@color/purple_dark"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -84,7 +84,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:gravity="center"
-                    android:text="SpinSnap butuh izin kamera untuk mengambil foto langsung di dalam aplikasi."
+                    android:text="@string/camera_permission_message"
                     android:textColor="@color/text_primary" />
 
                 <Button
@@ -93,7 +93,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Beri izin" />
+                    android:text="@string/camera_grant" />
             </LinearLayout>
         </FrameLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -112,7 +112,7 @@
             android:layout_height="76dp"
             android:layout_gravity="center"
             android:background="@drawable/bg_shutter"
-            android:contentDescription="Ambil foto" />
+            android:contentDescription="@string/camera_cd_shutter" />
 
         <ImageButton
             android:id="@+id/btnFlip"
@@ -121,7 +121,7 @@
             android:layout_gravity="center_vertical|end"
             android:layout_marginEnd="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Balik kamera"
+            android:contentDescription="@string/camera_cd_flip"
             android:src="@drawable/ic_flip_camera"
             app:tint="@color/purple_dark" />
     </FrameLayout>

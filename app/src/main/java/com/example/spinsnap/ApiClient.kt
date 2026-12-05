@@ -1,5 +1,6 @@
 package com.example.spinsnap
 
+import android.content.Context
 import com.google.gson.annotations.SerializedName
 import okhttp3.OkHttpClient
 import retrofit2.HttpException
@@ -133,20 +134,17 @@ object ApiClient {
 class WeatherUnavailableException : Exception("Data cuaca kosong")
 
 object NetworkErrors {
-    fun message(e: Throwable): String {
+    fun message(context: Context, e: Throwable): String {
         return when (e) {
-            is IOException ->
-                "Tidak ada koneksi internet. Periksa jaringanmu lalu coba lagi."
+            is IOException -> context.getString(R.string.net_error_io)
             is HttpException ->
                 if (e.code() == 403 || e.code() == 429) {
-                    "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi."
+                    context.getString(R.string.net_error_rate)
                 } else {
-                    "Server sedang bermasalah (kode ${e.code()}). Coba lagi nanti."
+                    context.getString(R.string.net_error_server, e.code())
                 }
-            is WeatherUnavailableException ->
-                "Data cuaca belum tersedia untuk lokasi ini."
-            else ->
-                "Terjadi kesalahan. Coba lagi ya."
+            is WeatherUnavailableException -> context.getString(R.string.net_error_weather)
+            else -> context.getString(R.string.net_error_generic)
         }
     }
 }

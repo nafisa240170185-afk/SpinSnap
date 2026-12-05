@@ -34,6 +34,7 @@ class TrackAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val track = items[position]
         val b = holder.binding
+        val context = b.root.context
 
         b.tvTrackTitle.text = track.title
         b.tvTrackArtist.text = track.artist
@@ -46,7 +47,9 @@ class TrackAdapter(
 
         val playing = playingId == track.id
         b.btnPlay.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
-        b.btnPlay.contentDescription = if (playing) "Hentikan cuplikan" else "Putar cuplikan"
+        b.btnPlay.contentDescription = context.getString(
+            if (playing) R.string.music_cd_stop else R.string.music_cd_play
+        )
 
         b.btnPlay.setOnClickListener { onTogglePlay(track) }
         b.rowTrack.setOnClickListener { onSelect(track) }

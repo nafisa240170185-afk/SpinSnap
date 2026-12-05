@@ -60,7 +60,7 @@ class MusicSearchActivity : AppCompatActivity() {
             }
         }
 
-        showMessage("Ketik judul lagu atau nama penyanyi, lalu tekan Cari 🎵", false)
+        showMessage(getString(R.string.music_initial), false)
     }
 
     override fun onStop() {
@@ -78,7 +78,7 @@ class MusicSearchActivity : AppCompatActivity() {
     private fun search() {
         val query = binding.etSearch.text.toString().trim()
         if (query.length < 2) {
-            binding.tilSearch.error = "Ketik minimal 2 huruf"
+            binding.tilSearch.error = getString(R.string.music_error_min)
             return
         }
         binding.tilSearch.error = null
@@ -94,14 +94,14 @@ class MusicSearchActivity : AppCompatActivity() {
                 val tracks = response.results.orEmpty().mapNotNull { it.toTrack() }
                 adapter.submit(tracks)
                 if (tracks.isEmpty()) {
-                    showMessage("Lagu tidak ditemukan 🔍\nCoba kata kunci lain.", false)
+                    showMessage(getString(R.string.music_not_found), false)
                 } else {
                     showList()
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                showMessage(NetworkErrors.message(e), true)
+                showMessage(NetworkErrors.message(this@MusicSearchActivity, e), true)
             }
         }
     }
@@ -133,7 +133,7 @@ class MusicSearchActivity : AppCompatActivity() {
 
         val url = track.previewUrl
         if (url.isNullOrBlank()) {
-            toast("Cuplikan tidak tersedia untuk lagu ini")
+            toast(getString(R.string.music_preview_unavailable))
             return
         }
 
@@ -150,7 +150,7 @@ class MusicSearchActivity : AppCompatActivity() {
             mp.setOnCompletionListener { stopPreview() }
             mp.setOnErrorListener { _, _, _ ->
                 stopPreview()
-                toast("Gagal memutar cuplikan. Periksa koneksi internetmu.")
+                toast(getString(R.string.music_play_error))
                 true
             }
             player = mp
@@ -159,7 +159,7 @@ class MusicSearchActivity : AppCompatActivity() {
             mp.prepareAsync()
         } catch (e: Exception) {
             stopPreview()
-            toast("Gagal memutar cuplikan")
+            toast(getString(R.string.music_play_failed))
         }
     }
 

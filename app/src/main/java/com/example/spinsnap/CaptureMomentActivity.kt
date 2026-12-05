@@ -97,7 +97,7 @@ class CaptureMomentActivity : AppCompatActivity() {
         if (grants.values.any { it }) {
             fetchWeatherByLocation()
         } else {
-            toast("Izin lokasi ditolak. Masukkan nama kota secara manual.")
+            toast(getString(R.string.capture_permission_denied))
             showCityDialog()
         }
     }
@@ -200,13 +200,13 @@ class CaptureMomentActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val moment = dao.getById(id, uid)
             if (moment == null) {
-                toast("Momen tidak ditemukan")
+                toast(getString(R.string.capture_not_found))
                 finish()
                 return@launch
             }
             editingMoment = moment
-            binding.tvHeader.text = "Edit Moment ✏️"
-            binding.btnSave.text = "Update Moment"
+            binding.tvHeader.text = getString(R.string.capture_title_edit)
+            binding.btnSave.text = getString(R.string.capture_update)
 
             if (!restored) {
                 spinResult = moment.spinResult
@@ -242,7 +242,7 @@ class CaptureMomentActivity : AppCompatActivity() {
                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
             )
         } catch (e: Exception) {
-            toast("Tidak bisa membuka galeri di perangkat ini")
+            toast(getString(R.string.toast_gallery_unavailable))
         }
     }
 
@@ -253,7 +253,7 @@ class CaptureMomentActivity : AppCompatActivity() {
             tempToDelete?.delete()
             setImporting(false)
             if (path == null) {
-                toast("Gagal memuat foto. Coba lagi ya.")
+                toast(getString(R.string.toast_photo_load_failed))
             } else {
                 replacePhoto(path)
             }
@@ -299,13 +299,13 @@ class CaptureMomentActivity : AppCompatActivity() {
 
     private fun updateSpinUi() {
         val result = spinResult
-        binding.tvSpinResult.text = result ?: "Belum ada hasil spin"
+        binding.tvSpinResult.text = result ?: getString(R.string.capture_spin_none)
         binding.btnClearSpin.isEnabled = result != null
         binding.tvFormError.visibility = View.GONE
     }
 
     private fun updateDateUi() {
-        binding.tvDate.text = "📅 ${Formatters.date(dateMillis)}"
+        binding.tvDate.text = getString(R.string.detail_date, Formatters.date(dateMillis))
     }
 
     private fun pickFromWheel() {
@@ -317,17 +317,17 @@ class CaptureMomentActivity : AppCompatActivity() {
                 .map { it.label }
 
             if (labels.isEmpty()) {
-                toast("Roda masih kosong. Tambah pilihan dulu di tab Spin.")
+                toast(getString(R.string.capture_wheel_empty))
                 return@launch
             }
 
             MaterialAlertDialogBuilder(this@CaptureMomentActivity)
-                .setTitle("Pilih dari roda")
+                .setTitle(R.string.capture_pick_spin_title)
                 .setItems(labels.toTypedArray()) { _, which ->
                     spinResult = labels[which]
                     updateSpinUi()
                 }
-                .setNegativeButton("Batal", null)
+                .setNegativeButton(R.string.action_cancel, null)
                 .show()
         }
     }
@@ -336,7 +336,7 @@ class CaptureMomentActivity : AppCompatActivity() {
 
     private fun updateWeatherUi() {
         val hasWeather = weatherDesc != null || temperature != null
-        binding.tvWeather.text = Formatters.weatherText(weatherDesc, temperature)
+        binding.tvWeather.text = Formatters.weatherText(this, weatherDesc, temperature)
         binding.btnClearWeather.visibility = if (hasWeather) View.VISIBLE else View.GONE
     }
 
@@ -352,8 +352,8 @@ class CaptureMomentActivity : AppCompatActivity() {
         weatherDesc = info.description
         temperature = info.temperature
         updateWeatherUi()
-        val place = info.placeName ?: "lokasimu"
-        toast("Cuaca di $place berhasil diambil ☀️")
+        val place = info.placeName ?: getString(R.string.capture_weather_place_default)
+        toast(getString(R.string.capture_weather_ok, place))
     }
 
     private fun useMyLocation() {
@@ -377,7 +377,7 @@ class CaptureMomentActivity : AppCompatActivity() {
             try {
                 val location = LocationHelper.currentLocation(this@CaptureMomentActivity)
                 if (location == null) {
-                    toast("Lokasi tidak ditemukan. Aktifkan GPS atau cari kota manual.")
+                    toast(getString(R.string.capture_location_not_found))
                     showCityDialog()
                     return@launch
                 }
@@ -386,7 +386,7 @@ class CaptureMomentActivity : AppCompatActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                toast(NetworkErrors.message(e))
+                toast(NetworkErrors.message(this@CaptureMomentActivity, e))
             } finally {
                 setWeatherLoading(false)
             }
@@ -397,17 +397,17 @@ class CaptureMomentActivity : AppCompatActivity() {
         val db = DialogCityInputBinding.inflate(layoutInflater)
 
         val dialog = MaterialAlertDialogBuilder(this)
-            .setTitle("Cari cuaca berdasarkan kota")
+            .setTitle(R.string.capture_city_dialog_title)
             .setView(db.root)
-            .setNegativeButton("Batal", null)
-            .setPositiveButton("Cari", null)
+            .setNegativeButton(R.string.action_cancel, null)
+            .setPositiveButton(R.string.capture_city_search, null)
             .create()
 
         dialog.setOnShowListener {
             dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
                 val city = db.etCity.text.toString().trim()
                 if (city.length < 3) {
-                    db.tilCity.error = "Ketik minimal 3 huruf"
+                    db.tilCity.error = getString(R.string.capture_city_min)
                 } else {
                     dialog.dismiss()
                     fetchWeatherByCity(city)
@@ -424,14 +424,14 @@ class CaptureMomentActivity : AppCompatActivity() {
             try {
                 val info = WeatherRepository.byCity(city)
                 if (info == null) {
-                    toast("Kota \"$city\" tidak ditemukan. Coba ejaan lain.")
+                    toast(getString(R.string.capture_city_not_found, city))
                 } else {
                     applyWeather(info)
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                toast(NetworkErrors.message(e))
+                toast(NetworkErrors.message(this@CaptureMomentActivity, e))
             } finally {
                 setWeatherLoading(false)
             }
@@ -442,7 +442,7 @@ class CaptureMomentActivity : AppCompatActivity() {
 
     private fun updateMusicUi() {
         val hasMusic = !musicTitle.isNullOrBlank()
-        binding.tvMusic.text = Formatters.musicText(musicTitle, musicArtist)
+        binding.tvMusic.text = Formatters.musicText(this, musicTitle, musicArtist)
         binding.btnClearMusic.isEnabled = hasMusic
     }
 
@@ -462,7 +462,9 @@ class CaptureMomentActivity : AppCompatActivity() {
         binding.tvFormError.visibility = View.GONE
 
         val finalPhoto = if (PhotoHelper.exists(photoPath)) photoPath else null
-        val finalTitle = title.ifEmpty { spinResult ?: "Momen tanpa judul" }
+        val finalTitle = title.ifEmpty {
+            spinResult ?: getString(R.string.capture_default_title)
+        }
         val finalMusic = musicTitle?.takeIf { it.isNotBlank() }
         val finalArtist = if (finalMusic != null) musicArtist else null
         val finalPreview = if (finalMusic != null) musicPreview else null
@@ -499,7 +501,8 @@ class CaptureMomentActivity : AppCompatActivity() {
                             weather = weatherDesc,
                             temperature = temperature,
                             music = finalMusic,
-                            artist = finalArtist
+                            artist = finalArtist,
+                            previewUrl = finalPreview
                         )
                     )
                     // Foto lama yang sudah diganti atau dihapus tidak diperlukan lagi
@@ -508,13 +511,13 @@ class CaptureMomentActivity : AppCompatActivity() {
                     }
                 }
                 savedOk = true
-                toast("Momen tersimpan 💜")
+                toast(getString(R.string.capture_saved))
                 setResult(Activity.RESULT_OK)
                 finish()
             } catch (e: Exception) {
                 saving = false
                 binding.btnSave.isEnabled = true
-                toast("Gagal menyimpan. Coba lagi ya.")
+                toast(getString(R.string.toast_save_failed))
             }
         }
     }

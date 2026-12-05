@@ -214,7 +214,7 @@ class MomentDetailActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 musicLoading = false
                 updateMusicButton()
-                toast(NetworkErrors.message(e))
+                toast(NetworkErrors.message(this@MomentDetailActivity, e))
             }
         }
     }
